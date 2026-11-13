@@ -1,0 +1,11 @@
+# torch is preinstalled on Kaggle; install it separately elsewhere (https://pytorch.org)
+transformers>=4.40
+accelerate>=0.30
+scikit-learn>=1.3
+pandas>=2.0
+numpy
+pyyaml
+joblib
+py_vncorenlp
+underthesea
+lime
