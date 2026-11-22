@@ -10,3 +10,4 @@ py_vncorenlp
 underthesea
 lime
 matplotlib>=3.7
+sentence-transformers>=3.0
