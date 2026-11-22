@@ -68,9 +68,14 @@ would let a model route 100 % of tickets with ~40 % errors. The product decision
 
 > *At confidence threshold τ, the system auto-handles X % of tickets with ≥ Y % routing accuracy; the rest go to a human.*
 
-- Ticket confidence = `min over the 11 labels of max(p, 1 − p)` (the least certain label decides).
+- Ticket confidence (**changed 2026-11-22, owner decision**) = **routing-level certainty**: per label, distance from its
+  dev-tuned threshold scaled to [0, 1]; per team, the most certain predicted aspect (team on) or the least certain aspect
+  (team off); ticket = min over the 4 teams and NEG (`src/coverage.py`, `confidence: routing`).
+  The original definition, `min over the 11 labels of max(p, 1 − p)`, is kept as the "before" (`confidence: label`):
+  it penalises aspect mix-ups that do not change the team and ignores the tuned thresholds.
 - Report a **coverage vs. accuracy curve** (x = share auto-handled, y = auto-route accuracy on that share), tuned on **dev**, reported on **test**.
-- "Good enough to use" (target, owner may change): **routing accuracy ≥ 95 % on the auto-handled share** and **NEG recall ≥ 0.95 overall**. Coverage at that point is the number that goes in the slides.
+- "Good enough to use" (D5, **changed 2026-11-22 from 95 % to 90 %**): **routing accuracy ≥ 90 % on the auto-handled share** and **NEG recall ≥ 0.95 overall**. Coverage at that point is the number that goes in the slides.
+  95 % was not reachable beyond ≈ 5 % coverage with either confidence definition (`runs/coverage_*`); ≈ 1/3 of sampled errors are label noise.
 
 ---
 
@@ -296,7 +301,7 @@ Day 1: Phase 1 close-out + Phase 2 (reduced). Day 2: Phase 3 (reduced) + Phase 4
 | D2 | Segmenter at serving time | VnCoreNLP (needs Java in Docker) / underthesea (pure Python) / none | **Decided 2026-11-22: VnCoreNLP** (`py_vncorenlp`, JRE in Docker). Seg beat noseg by 2.18 pt micro-F1 (0.8958 vs 0.8740, `runs/summary.md`; 13 Nov run at `039feee`: 2.04 pt) |
 | D3 | Hosting | local Docker only / Hugging Face Spaces (free CPU) | Local Docker; Spaces only if time allows |
 | D4 | Embedding model | multilingual-e5-small / bge-m3 | multilingual-e5-small |
-| D5 | Business thresholds | §2.2 targets | 95 % accuracy on auto-handled share, NEG recall ≥ 0.95 |
+| D5 | Business thresholds | §2.2 targets | **Decided 2026-11-22: 90 %** accuracy on auto-handled share (was 95 %), NEG recall ≥ 0.95; routing-level confidence. Test: 19.3 % auto at 92.1 %, NEG recall 0.953 (`runs/coverage_phobert_seg_routing_seed42/coverage.json`) |
 
 ---
 
