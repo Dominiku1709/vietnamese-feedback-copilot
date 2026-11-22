@@ -37097,17 +37097,17 @@
             var pp_div = top_div.append('div')
                                 .classed('lime predict_proba', true);
             var pp_svg = pp_div.append('svg').style('width', '100%');
-            var pp = new lime.PredictProba(pp_svg, ["no", "yes"], [0.5975728034973145, 0.40242719650268555]);
+            var pp = new lime.PredictProba(pp_svg, ["no", "yes"], [0.5976144075393677, 0.4023856222629547]);
             
         
         var exp_div;
             var exp = new lime.Explanation(["no", "yes"]);
         
                 exp_div = top_div.append('div').classed('lime explanation', true);
-                exp.show([["đứng", -0.2222672343750098], ["pin", -0.2115736229731823], ["nản", 0.15986124838717025], ["quá", 0.11463919120814256], ["mua", 0.06989919450474974], ["98", 0.06638888733065353], ["tuần", -0.059973621454180774], ["khi", -0.05471732413447838], ["máy", 0.044818634032053765], ["đổi", 0.02981431811611504]], 1, exp_div);
+                exp.show([["đứng", -0.22233460576898909], ["pin", -0.18979142428283083], ["nản", 0.14612854334802988], ["quá", 0.10370282576457625], ["mua", 0.07754531807964726], ["98", 0.060385902298780776], ["tuần", -0.05620170316883458], ["khi", -0.05407283189343648], ["thấy", 0.04053171570693437], ["máy", 0.03466315506542067]], 1, exp_div);
                 
         var raw_div = top_div.append('div');
-            exp.show_raw_text([["\u0111\u1ee9ng", 94, -0.2222672343750098], ["pin", 38, -0.2115736229731823], ["n\u1ea3n", 110, 0.15986124838717025], ["qu\u00e1", 114, 0.11463919120814256], ["mua", 5, 0.06989919450474974], ["98", 46, 0.06638888733065353], ["tu\u1ea7n", 19, -0.059973621454180774], ["khi", 87, -0.05471732413447838], ["m\u00e1y", 99, 0.044818634032053765], ["\u0111\u1ed5i", 57, 0.02981431811611504]], 1, "M\u00ecnh mua ch\u01b0a \u0111c 1 tu\u1ea7n m\u00e0 t\u00ecnh_tr\u1ea1ng pin c\u00f2n 98% th\u00ec c\u00f3 \u0111\u1ed5i l\u1ea1i \u0111c hk .. vs l\u1ea1i nhi\u1ec1u khi b\u1ecb \u0111\u1ee9ng m\u00e1y , th\u1ea5y n\u1ea3n qu\u00e1", raw_div, true);
+            exp.show_raw_text([["\u0111\u1ee9ng", 94, -0.22233460576898909], ["pin", 38, -0.18979142428283083], ["n\u1ea3n", 110, 0.14612854334802988], ["qu\u00e1", 114, 0.10370282576457625], ["mua", 5, 0.07754531807964726], ["98", 46, 0.060385902298780776], ["tu\u1ea7n", 19, -0.05620170316883458], ["khi", 87, -0.05407283189343648], ["th\u1ea5y", 105, 0.04053171570693437], ["m\u00e1y", 99, 0.03466315506542067]], 1, "M\u00ecnh mua ch\u01b0a \u0111c 1 tu\u1ea7n m\u00e0 t\u00ecnh_tr\u1ea1ng pin c\u00f2n 98% th\u00ec c\u00f3 \u0111\u1ed5i l\u1ea1i \u0111c hk .. vs l\u1ea1i nhi\u1ec1u khi b\u1ecb \u0111\u1ee9ng m\u00e1y , th\u1ea5y n\u1ea3n qu\u00e1", raw_div, true);
             
         </script>
         </body></html>

@@ -37097,17 +37097,17 @@
             var pp_div = top_div.append('div')
                                 .classed('lime predict_proba', true);
             var pp_svg = pp_div.append('svg').style('width', '100%');
-            var pp = new lime.PredictProba(pp_svg, ["no", "yes"], [0.07485884428024292, 0.9251411557197571]);
+            var pp = new lime.PredictProba(pp_svg, ["no", "yes"], [0.07230520248413086, 0.9276947975158691]);
             
         
         var exp_div;
             var exp = new lime.Explanation(["no", "yes"]);
         
                 exp_div = top_div.append('div').classed('lime explanation', true);
-                exp.show([["tuyệt", 0.1965369198624923], ["Thật", 0.12471228645696847], ["OK", 0.08459126350443315], ["thích", 0.07143966045516308], ["qua", 0.041846300498707786], ["đánh_giá", 0.03000979872235464], ["nhân_viên", -0.028365057005544217], ["hiểu", -0.027335252098157643], ["thế_giới", -0.023719286807629497], ["phương", -0.01655333230267319]], 1, exp_div);
+                exp.show([["tuyệt", 0.19212652160124538], ["Thật", 0.11960770093777291], ["OK", 0.079692968167237], ["thích", 0.06551981492817166], ["qua", 0.04610563440468572], ["không", -0.02520233307716832], ["hiểu", -0.02422695143513472], ["đánh_giá", 0.024194282616344147], ["thế_giới", -0.022298637778419735], ["phương", -0.020494740633228238]], 1, exp_div);
                 
         var raw_div = top_div.append('div');
-            exp.show_raw_text([["tuy\u1ec7t", 5, 0.1965369198624923], ["Th\u1eadt", 0, 0.12471228645696847], ["OK", 152, 0.08459126350443315], ["th\u00edch", 28, 0.07143966045516308], ["qua", 15, 0.041846300498707786], ["\u0111\u00e1nh_gi\u00e1", 86, 0.03000979872235464], ["nh\u00e2n_vi\u00ean", 142, -0.028365057005544217], ["hi\u1ec3u", 81, -0.027335252098157643], ["th\u1ebf_gi\u1edbi", 38, -0.023719286807629497], ["th\u1ebf_gi\u1edbi", 104, -0.023719286807629497], ["ph\u01b0\u01a1ng", 121, -0.01655333230267319]], 1, "Th\u1eadt tuy\u1ec7t m\u00e1y qua m\u01b0\u1ee3t t\u00fai th\u00edch nh\u01b0 th\u1ebf_gi\u1edbi Di_\u0110\u1ed9ng c\u00f3 ch\u1ed7 gi\u00e1 kh\u00e1c t\u00fai kh\u00f4ng hi\u1ec3u \u0111\u00e1nh_gi\u00e1 5sao cho th\u1ebf_gi\u1edbi Di_\u0110\u1ed9ng ph\u01b0\u01a1ng Ph\u00fa_Ch\u00e2u 5sao nh\u00e2n_vi\u00ean OK", raw_div, true);
+            exp.show_raw_text([["tuy\u1ec7t", 5, 0.19212652160124538], ["Th\u1eadt", 0, 0.11960770093777291], ["OK", 152, 0.079692968167237], ["th\u00edch", 28, 0.06551981492817166], ["qua", 15, 0.04610563440468572], ["kh\u00f4ng", 75, -0.02520233307716832], ["hi\u1ec3u", 81, -0.02422695143513472], ["\u0111\u00e1nh_gi\u00e1", 86, 0.024194282616344147], ["th\u1ebf_gi\u1edbi", 38, -0.022298637778419735], ["th\u1ebf_gi\u1edbi", 104, -0.022298637778419735], ["ph\u01b0\u01a1ng", 121, -0.020494740633228238]], 1, "Th\u1eadt tuy\u1ec7t m\u00e1y qua m\u01b0\u1ee3t t\u00fai th\u00edch nh\u01b0 th\u1ebf_gi\u1edbi Di_\u0110\u1ed9ng c\u00f3 ch\u1ed7 gi\u00e1 kh\u00e1c t\u00fai kh\u00f4ng hi\u1ec3u \u0111\u00e1nh_gi\u00e1 5sao cho th\u1ebf_gi\u1edbi Di_\u0110\u1ed9ng ph\u01b0\u01a1ng Ph\u00fa_Ch\u00e2u 5sao nh\u00e2n_vi\u00ean OK", raw_div, true);
             
         </script>
         </body></html>

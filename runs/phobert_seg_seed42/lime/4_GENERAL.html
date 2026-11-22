@@ -37097,17 +37097,17 @@
             var pp_div = top_div.append('div')
                                 .classed('lime predict_proba', true);
             var pp_svg = pp_div.append('svg').style('width', '100%');
-            var pp = new lime.PredictProba(pp_svg, ["no", "yes"], [0.28896379470825195, 0.711036205291748]);
+            var pp = new lime.PredictProba(pp_svg, ["no", "yes"], [0.2796136140823364, 0.7203863859176636]);
             
         
         var exp_div;
             var exp = new lime.Explanation(["no", "yes"]);
         
                 exp_div = top_div.append('div').classed('lime explanation', true);
-                exp.show([["ổn", 0.3154592138994822], ["đẹp", -0.14598614422245784], ["màn", -0.14337370469190602], ["Nói_chung", 0.12199794181402887], ["tầm", 0.07564478316373108], ["PIN", -0.058481490255250235], ["amoled", 0.04950504375303359], ["giá", 0.04881367116957707], ["trong", 0.04080111513069925], ["máy", -0.04059537227591544]], 1, exp_div);
+                exp.show([["ổn", 0.30033927561832513], ["màn", -0.140609066069011], ["đẹp", -0.13302595065424247], ["Nói_chung", 0.13022800990278083], ["tầm", 0.06229007996332147], ["amoled", 0.058032976503134756], ["PIN", -0.057809245843391664], ["máy", -0.04558048942885097], ["giá", 0.040549835019238235], ["trong", 0.03558203258686896]], 1, exp_div);
                 
         var raw_div = top_div.append('div');
-            exp.show_raw_text([["\u1ed5n", 35, 0.3154592138994822], ["\u0111\u1eb9p", 14, -0.14598614422245784], ["m\u00e0n", 22, -0.14337370469190602], ["N\u00f3i_chung", 0, 0.12199794181402887], ["t\u1ea7m", 44, 0.07564478316373108], ["PIN", 77, -0.058481490255250235], ["amoled", 26, 0.04950504375303359], ["gi\u00e1", 48, 0.04881367116957707], ["trong", 38, 0.04080111513069925], ["m\u00e1y", 10, -0.04059537227591544]], 1, "N\u00f3i_chung m\u00e1y \u0111\u1eb9p v\u1edbi m\u00e0n amoled , \u1ed5n trong t\u1ea7m gi\u00e1 , h\u01a1i ti\u1ebfc l\u00e0 th\u1eddi_l\u01b0\u1ee3ng PIN k cao nh\u01b0 qu\u1ea3ng_c\u00e1o", raw_div, true);
+            exp.show_raw_text([["\u1ed5n", 35, 0.30033927561832513], ["m\u00e0n", 22, -0.140609066069011], ["\u0111\u1eb9p", 14, -0.13302595065424247], ["N\u00f3i_chung", 0, 0.13022800990278083], ["t\u1ea7m", 44, 0.06229007996332147], ["amoled", 26, 0.058032976503134756], ["PIN", 77, -0.057809245843391664], ["m\u00e1y", 10, -0.04558048942885097], ["gi\u00e1", 48, 0.040549835019238235], ["trong", 38, 0.03558203258686896]], 1, "N\u00f3i_chung m\u00e1y \u0111\u1eb9p v\u1edbi m\u00e0n amoled , \u1ed5n trong t\u1ea7m gi\u00e1 , h\u01a1i ti\u1ebfc l\u00e0 th\u1eddi_l\u01b0\u1ee3ng PIN k cao nh\u01b0 qu\u1ea3ng_c\u00e1o", raw_div, true);
             
         </script>
         </body></html>

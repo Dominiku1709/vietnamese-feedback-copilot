@@ -4,7 +4,7 @@
 |---|---|
 | Owner | Tran Hoang Phuc |
 | Builder | Claude Code (with owner sign-off at every phase gate) |
-| Status | Phase 1 code complete, baseline measured; PhoBERT runs pending (check `runs/`) |
+| Status | Phase 1: baseline + both PhoBERT arms measured (`runs/summary.md`); error tagging in review. 2-day reduced scope, see §9.1 |
 | Purpose | Course-final AI product assignment + job-application portfolio piece (NLP/LLM) |
 | Last updated | 2026-11-22 |
 
@@ -259,6 +259,25 @@ Each phase starts with Claude Code presenting a short plan (files to create/chan
 | **3. Serving** | §5.6–5.8, §7 implementation | API + demo run locally via `docker compose up`; ONNX int8 F1 and latency compared; latency + cost numbers; `src/monitor.py`; emerging-issue alert plot; CI green (bonus) |
 | **4. Docs & presentation** | §8 | report covers all 8 requirements with every number traceable to `runs/`; diagrams; HTML slides; video script; repo public |
 
+### 9.1 Reduced scope — 2-day deadline (owner decision, 2026-11-22)
+Gates: one owner approval at the end of each day instead of one per phase.
+
+| Cut | Report treats it as |
+|---|---|
+| Extra seeds 43–44 | limitation: single seed |
+| LLM zero-shot classifier (§5.2, LLM rows of §4.4) | qualitative argument only, labelled "not measured" |
+| LLM-as-judge (FR-4.4 judge part) | owner hand-checks 20 replies; hallucination rate from those |
+| ONNX export + int8 (FR-7.1), 3-way benchmark (FR-7.2) | serve PyTorch FP32 on CPU, measure p50/p95 once; ONNX = future work |
+| `pos_weight` retraining (§4.5 secondary) | — |
+| `src/monitor.py` (§5.8) | monitoring table kept as plan |
+| CI (FR-7.6), Hugging Face Spaces, dashboard | — |
+
+Shrunk: retrieval eval set 20 queries (FR-3.5); 8 policy docs (FR-3.1); unit tests for routing, HITL and PII only.
+Kept: error tagging (≥ 20), threshold tuning before/after, coverage-vs-accuracy curve, PII masking, HITL rules,
+policy corpus + retrieval + reply with citation guardrail, FastAPI + Gradio + Dockerfile, emerging-issue alert, report, slides, video script.
+
+Day 1: Phase 1 close-out + Phase 2 (reduced). Day 2: Phase 3 (reduced) + Phase 4.
+
 ---
 
 ## 10. Non-functional requirements
@@ -273,8 +292,8 @@ Each phase starts with Claude Code presenting a short plan (files to create/chan
 ## 11. Open decisions (owner must answer before the relevant phase)
 | ID | Decision | Options | Default if owner has no preference |
 |---|---|---|---|
-| D1 | LLM provider/model for classification, replies and judge | free-tier APIs (e.g. Google Gemini, Groq-hosted open models) vs paid small model (e.g. OpenAI) | Owner chooses; must support Vietnamese and JSON output. Check current free-tier limits before Phase 2 |
-| D2 | Segmenter at serving time | VnCoreNLP (needs Java in Docker) / underthesea (pure Python) / none | Follow experiment 1 result; if seg wins by < 0.5 pt micro-F1, choose **none** for simpler serving |
+| D1 | LLM provider/model for classification, replies and judge | free-tier APIs (e.g. Google Gemini, Groq-hosted open models) vs paid small model (e.g. OpenAI) | **Decided 2026-11-22: local Ollama `qwen2.5:7b-instruct`** (JSON-schema output, temperature 0; no API cost). Smoke test: valid Vietnamese JSON, ~11 s/reply on RTX 4050 6 GB. Docker reaches it at `host.docker.internal:11434` |
+| D2 | Segmenter at serving time | VnCoreNLP (needs Java in Docker) / underthesea (pure Python) / none | **Decided 2026-11-22: VnCoreNLP** (`py_vncorenlp`, JRE in Docker). Seg beat noseg by 2.18 pt micro-F1 (0.8958 vs 0.8740, `runs/summary.md`; 13 Nov run at `039feee`: 2.04 pt) |
 | D3 | Hosting | local Docker only / Hugging Face Spaces (free CPU) | Local Docker; Spaces only if time allows |
 | D4 | Embedding model | multilingual-e5-small / bge-m3 | multilingual-e5-small |
 | D5 | Business thresholds | §2.2 targets | 95 % accuracy on auto-handled share, NEG recall ≥ 0.95 |

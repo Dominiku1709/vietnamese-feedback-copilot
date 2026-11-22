@@ -1,18 +1,18 @@
 {
-  "n_errors": 724,
+  "n_errors": 726,
   "n_total": 2224,
   "by_length": {
     "100-200": {
       "n": 1186,
-      "error_rate": 0.3128
+      "error_rate": 0.3153
     },
     "200-400": {
       "n": 449,
-      "error_rate": 0.4298
+      "error_rate": 0.4321
     },
     "<100": {
       "n": 529,
-      "error_rate": 0.2533
+      "error_rate": 0.2495
     },
     ">=400": {
       "n": 60,
@@ -22,23 +22,23 @@
   "by_star": {
     "1": {
       "n": 388,
-      "error_rate": 0.4201
+      "error_rate": 0.4149
     },
     "2": {
       "n": 181,
-      "error_rate": 0.3204
+      "error_rate": 0.337
     },
     "3": {
       "n": 258,
-      "error_rate": 0.2946
+      "error_rate": 0.2984
     },
     "4": {
       "n": 397,
-      "error_rate": 0.3073
+      "error_rate": 0.3123
     },
     "5": {
       "n": 1000,
-      "error_rate": 0.305
+      "error_rate": 0.303
     }
   },
   "by_n_gold_aspects": {
@@ -48,27 +48,27 @@
     },
     "1": {
       "n": 290,
-      "error_rate": 0.3172
+      "error_rate": 0.3345
     },
     "2": {
       "n": 546,
-      "error_rate": 0.3425
+      "error_rate": 0.3333
     },
     "3": {
       "n": 562,
-      "error_rate": 0.3167
+      "error_rate": 0.3096
     },
     "4": {
       "n": 445,
-      "error_rate": 0.2989
+      "error_rate": 0.3056
     },
     "5": {
       "n": 220,
-      "error_rate": 0.3364
+      "error_rate": 0.3318
     },
     "6": {
       "n": 99,
-      "error_rate": 0.2323
+      "error_rate": 0.2727
     },
     "7": {
       "n": 21,
@@ -86,39 +86,39 @@
   "most_missed_aspects": [
     [
       "SER&ACC",
-      157
+      154
     ],
     [
       "GENERAL",
-      96
+      88
     ],
     [
       "PERFORMANCE",
-      60
+      62
     ],
     [
       "DESIGN",
-      49
+      45
     ],
     [
       "SCREEN",
-      41
+      39
     ],
     [
       "FEATURES",
-      36
+      37
     ],
     [
       "PRICE",
-      32
+      35
     ],
     [
       "CAMERA",
-      9
+      11
     ],
     [
       "STORAGE",
-      4
+      5
     ],
     [
       "BATTERY",
@@ -128,7 +128,7 @@
   "most_extra_aspects": [
     [
       "GENERAL",
-      180
+      187
     ],
     [
       "PRICE",
@@ -136,15 +136,15 @@
     ],
     [
       "PERFORMANCE",
-      42
+      39
     ],
     [
       "SER&ACC",
-      41
+      37
     ],
     [
       "BATTERY",
-      26
+      28
     ],
     [
       "FEATURES",
@@ -152,23 +152,19 @@
     ],
     [
       "DESIGN",
-      13
+      14
     ],
     [
       "CAMERA",
-      12
+      10
     ],
     [
       "SCREEN",
-      8
-    ],
-    [
-      "STORAGE",
-      1
+      7
     ]
   ],
   "priority_errors": {
-    "missed_negative(FN)": 80,
-    "false_alarm(FP)": 131
+    "missed_negative(FN)": 84,
+    "false_alarm(FP)": 126
   }
 }

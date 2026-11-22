@@ -1,5 +1,5 @@
 {
-  "train_seconds": 2.0,
+  "train_seconds": 16.1,
   "dev": {
     "aspect_micro_f1": 0.8546,
     "aspect_macro_f1": 0.7579,

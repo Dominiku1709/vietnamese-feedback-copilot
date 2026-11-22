@@ -37097,17 +37097,17 @@
             var pp_div = top_div.append('div')
                                 .classed('lime predict_proba', true);
             var pp_svg = pp_div.append('svg').style('width', '100%');
-            var pp = new lime.PredictProba(pp_svg, ["no", "yes"], [0.70670485496521, 0.29329511523246765]);
+            var pp = new lime.PredictProba(pp_svg, ["no", "yes"], [0.6894882917404175, 0.31051167845726013]);
             
         
         var exp_div;
             var exp = new lime.Explanation(["no", "yes"]);
         
                 exp_div = top_div.append('div').classed('lime explanation', true);
-                exp.show([["ổn", 0.22417372848746872], ["Điện", -0.1344948116792192], ["mượt", -0.11228102768809703], ["chip", -0.10530622781438863], ["Đa_nhiệm", -0.09681099383415995], ["khá", 0.04621329964928355], ["tay", -0.04069510039638088], ["thoải", 0.032749154360831444], ["lớn", -0.02921218161531223], ["pin", -0.02307318241845589]], 1, exp_div);
+                exp.show([["ổn", 0.22492589776184505], ["Điện", -0.146972477893304], ["chip", -0.1036036154116134], ["mượt", -0.10321708568941103], ["Đa_nhiệm", -0.09733036422274759], ["khá", 0.04088697920535815], ["tay", -0.0396432227712814], ["lớn", -0.03256000278643276], ["thoải", 0.032198431743553066], ["cực", 0.02452497816516932]], 1, exp_div);
                 
         var raw_div = top_div.append('div');
-            exp.show_raw_text([["\u1ed5n", 11, 0.22417372848746872], ["\u1ed5n", 179, 0.22417372848746872], ["\u0110i\u1ec7n", 0, -0.1344948116792192], ["m\u01b0\u1ee3t", 159, -0.11228102768809703], ["chip", 140, -0.10530622781438863], ["\u0110a_nhi\u1ec7m", 166, -0.09681099383415995], ["kh\u00e1", 175, 0.04621329964928355], ["tay", 41, -0.04069510039638088], ["tho\u1ea3i", 5, 0.032749154360831444], ["l\u1edbn", 59, -0.02921218161531223], ["pin", 65, -0.02307318241845589]], 1, "\u0110i\u1ec7n tho\u1ea3i \u1ed5n . Facelock c\u1ef1c nhanh , v\u00e2n tay \u00f4k , m\u00e0n_h\u00ecnh l\u1edbn , pin tr\u00e2u ( li\u00ean_qu\u00e2n , Zalo , YouTube ) m\u1ed9t ng\u00e0y m\u1ea5t kho\u1ea3ng 45 % ) tuy ch\u1ec9 chip 439 nh\u01b0ng r\u1ea5t m\u01b0\u1ee3t . \u0110a_nhi\u1ec7m kh\u00e1 \u1ed5n", raw_div, true);
+            exp.show_raw_text([["\u1ed5n", 11, 0.22492589776184505], ["\u1ed5n", 179, 0.22492589776184505], ["\u0110i\u1ec7n", 0, -0.146972477893304], ["chip", 140, -0.1036036154116134], ["m\u01b0\u1ee3t", 159, -0.10321708568941103], ["\u0110a_nhi\u1ec7m", 166, -0.09733036422274759], ["kh\u00e1", 175, 0.04088697920535815], ["tay", 41, -0.0396432227712814], ["l\u1edbn", 59, -0.03256000278643276], ["tho\u1ea3i", 5, 0.032198431743553066], ["c\u1ef1c", 25, 0.02452497816516932]], 1, "\u0110i\u1ec7n tho\u1ea3i \u1ed5n . Facelock c\u1ef1c nhanh , v\u00e2n tay \u00f4k , m\u00e0n_h\u00ecnh l\u1edbn , pin tr\u00e2u ( li\u00ean_qu\u00e2n , Zalo , YouTube ) m\u1ed9t ng\u00e0y m\u1ea5t kho\u1ea3ng 45 % ) tuy ch\u1ec9 chip 439 nh\u01b0ng r\u1ea5t m\u01b0\u1ee3t . \u0110a_nhi\u1ec7m kh\u00e1 \u1ed5n", raw_div, true);
             
         </script>
         </body></html>

@@ -37097,17 +37097,17 @@
             var pp_div = top_div.append('div')
                                 .classed('lime predict_proba', true);
             var pp_svg = pp_div.append('svg').style('width', '100%');
-            var pp = new lime.PredictProba(pp_svg, ["no", "yes"], [0.8216700553894043, 0.1783299744129181]);
+            var pp = new lime.PredictProba(pp_svg, ["no", "yes"], [0.8317410945892334, 0.1682589054107666]);
             
         
         var exp_div;
             var exp = new lime.Explanation(["no", "yes"]);
         
                 exp_div = top_div.append('div').classed('lime explanation', true);
-                exp.show([["nặng", 0.07921041389189723], ["Game", -0.07897003899858769], ["Màn_hình", 0.06779630746444269], ["chơi", -0.04700115195207454], ["lác", 0.03557121639163744], ["game", -0.034335153836536146], ["bên", 0.034099251308267], ["dưới", 0.030103620399112442], ["loa", -0.029784451052403974], ["dùng", -0.017521833936510897]], 1, exp_div);
+                exp.show([["Game", -0.07686393738781164], ["nặng", 0.07422875415270346], ["Màn_hình", 0.06851679624296621], ["chơi", -0.049493243750715454], ["loa", -0.03585441863182289], ["lác", 0.03572221074566038], ["game", -0.0346618654509877], ["bên", 0.031951006903715745], ["dưới", 0.0288716188874077], ["dùng", -0.01903447696395461]], 1, exp_div);
                 
         var raw_div = top_div.append('div');
-            exp.show_raw_text([["n\u1eb7ng", 38, 0.07921041389189723], ["Game", 33, -0.07897003899858769], ["M\u00e0n_h\u00ecnh", 0, 0.06779630746444269], ["ch\u01a1i", 21, -0.04700115195207454], ["ch\u01a1i", 57, -0.04700115195207454], ["l\u00e1c", 13, 0.03557121639163744], ["game", 26, -0.034335153836536146], ["b\u00ean", 85, 0.034099251308267], ["b\u00ean", 116, 0.034099251308267], ["d\u01b0\u1edbi", 75, 0.030103620399112442], ["loa", 89, -0.029784451052403974], ["d\u00f9ng", 106, -0.017521833936510897]], 1, "M\u00e0n_h\u00ecnh h\u01a1i l\u00e1c khi ch\u01a1i game . Game n\u1eb7ng th\u00ec m\u00ecnh ch\u01b0a ch\u01a1i . Nh\u01b0ng_m\u00e0 \u1edf d\u01b0\u1edbi c\u00f3 2 b\u00ean loa ngo\u00e0i sao n\u00f3 d\u00f9ng c\u00f3 1 b\u00ean v\u1eady . Cho m\u00ecnh h\u1ecfi m\u00e1y c\u00e1c b\u1ea1n c\u0169ng v\u1eady h\u1ea3 hay m\u00e1y m\u00ecnh b\u1ecb l\u1ed7i", raw_div, true);
+            exp.show_raw_text([["Game", 33, -0.07686393738781164], ["n\u1eb7ng", 38, 0.07422875415270346], ["M\u00e0n_h\u00ecnh", 0, 0.06851679624296621], ["ch\u01a1i", 21, -0.049493243750715454], ["ch\u01a1i", 57, -0.049493243750715454], ["loa", 89, -0.03585441863182289], ["l\u00e1c", 13, 0.03572221074566038], ["game", 26, -0.0346618654509877], ["b\u00ean", 85, 0.031951006903715745], ["b\u00ean", 116, 0.031951006903715745], ["d\u01b0\u1edbi", 75, 0.0288716188874077], ["d\u00f9ng", 106, -0.01903447696395461]], 1, "M\u00e0n_h\u00ecnh h\u01a1i l\u00e1c khi ch\u01a1i game . Game n\u1eb7ng th\u00ec m\u00ecnh ch\u01b0a ch\u01a1i . Nh\u01b0ng_m\u00e0 \u1edf d\u01b0\u1edbi c\u00f3 2 b\u00ean loa ngo\u00e0i sao n\u00f3 d\u00f9ng c\u00f3 1 b\u00ean v\u1eady . Cho m\u00ecnh h\u1ecfi m\u00e1y c\u00e1c b\u1ea1n c\u0169ng v\u1eady h\u1ea3 hay m\u00e1y m\u00ecnh b\u1ecb l\u1ed7i", raw_div, true);
             
         </script>
         </body></html>
