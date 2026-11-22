@@ -54,8 +54,10 @@ PhoBERT **with vs. without word segmentation**. `configs/phobert_seg.yaml` and
 | run | aspect micro-F1 | aspect macro-F1 | NEG F1 | routing exact | priority acc | auto-route |
 |---|---|---|---|---|---|---|
 | TF-IDF + LogReg (seed 42) | 0.8497 | 0.7727 | 0.8951 | 0.6434 | 0.8808 | 0.5760 |
-| PhoBERT, no segmentation | – | – | – | – | – | – |
-| PhoBERT, segmentation | – | – | – | – | – | – |
+| PhoBERT, no segmentation (seed 42) | 0.8747 | 0.7691 | 0.9085 | 0.6938 | 0.8961 | 0.6250 |
+| PhoBERT, VnCoreNLP segmentation (seed 42) | **0.8951** | **0.7928** | **0.9168** | **0.7410** | **0.9051** | **0.6745** |
+
+Source: `runs/summary.md` (built by `python -m src.compare` from `runs/*/metrics.json`). Threshold 0.5 for all labels.
 
 ## Layout
 ```

@@ -35,7 +35,7 @@ def main(split: str = "test"):
         lines.append(f"| {name} | {len(runs)} | " + " | ".join(cells) + " |")
     out = "\n".join(lines)
     print(out)
-    (ROOT / "runs" / "summary.md").write_text(out + "\n")
+    (ROOT / "runs" / "summary.md").write_text(out + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
