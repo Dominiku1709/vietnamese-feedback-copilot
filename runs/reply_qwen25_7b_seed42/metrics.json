@@ -30,6 +30,11 @@
   "llm_needs_human_rate": 0.0,
   "needs_human_rate": 0.75,
   "mean_citations": 1.9,
+  "mean_citations_by_priority": {
+    "High": 1.9,
+    "Normal": 1.9
+  },
+  "salutation_ok_rate": 0.9,
   "latency_s": {
     "p50": 10.05,
     "p95": 16.52
