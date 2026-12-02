@@ -59,7 +59,8 @@ def clean_text(text: str) -> str:
 
 
 def load_split(split: str, segmenter: str = "none") -> pd.DataFrame:
-    """Return a frame with columns: text, n_star, label_raw, aspects (dict), y (list[int])."""
+    """Return a frame with columns: text, n_star, label_raw, aspects (dict), y (list[int]),
+    plus date_time for the raw split (PRD §7 emerging-issue alert; the segmented caches do not keep it)."""
     if segmenter == "none":
         path = RAW_DIR / SPLITS[split]
         if not path.exists():
@@ -74,7 +75,8 @@ def load_split(split: str, segmenter: str = "none") -> pd.DataFrame:
     df = df.rename(columns={"label": "label_raw"})
     df["aspects"] = df["label_raw"].map(parse_label)
     df["y"] = df["aspects"].map(to_targets)
-    return df[["text", "n_star", "label_raw", "aspects", "y"]].reset_index(drop=True)
+    cols = ["text", "n_star", "label_raw", "aspects", "y"] + (["date_time"] if "date_time" in df else [])
+    return df[cols].reset_index(drop=True)
 
 
 def targets_matrix(df: pd.DataFrame) -> np.ndarray:
