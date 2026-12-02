@@ -7,6 +7,7 @@ Raw text never leaves this process: logs and the LLM only see pii.mask(text).
 from __future__ import annotations
 
 import json
+import os
 import time
 import urllib.error
 from contextlib import asynccontextmanager
@@ -45,6 +46,7 @@ class Pipeline:
         self.model = AutoModelForSequenceClassification.from_pretrained(ROOT / cfg["model_dir"]).eval()
         self.torch, self.max_length = torch, cfg["max_length"]
         self.reply_cfg = load_config(ROOT / cfg["reply_config"])
+        self.reply_cfg["ollama_url"] = os.environ.get("OLLAMA_URL", self.reply_cfg["ollama_url"])  # Docker -> host
         self.retriever, self.llm_cache = None, {}  # shortcut: unbounded in-memory LLM cache; bound it if traffic grows
 
     def probs(self, text: str) -> np.ndarray:
