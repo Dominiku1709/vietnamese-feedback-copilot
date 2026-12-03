@@ -342,7 +342,7 @@ retailer's name or branding is used.
 - **Demo** (`src/demo.py`): Gradio over HTTP, showing aspect bars, team and priority, review reasons and the draft with
   its cited policy text.
 - **Docker** (`Dockerfile`, `docker-compose.yml`): python 3.11-slim, JRE for VnCoreNLP, CPU-only PyTorch; image
-  652 MB. Weights, data and the Hugging Face cache are mounted, not baked in. Ollama runs on the host. Checked
+  652 MB compressed, 2.87 GB unpacked on disk (`docker image inspect` / `docker images`). Weights, data and the Hugging Face cache are mounted, not baked in. Ollama runs on the host. Checked
   end-to-end with `docker compose up` (health, triage, reply with citations, demo page, masked log).
 
 ### 7.2 Latency (CPU, PyTorch FP32; segmentation + tokenisation + model)
