@@ -12,7 +12,7 @@ One seed (42) per run, so differences below about 1 point are not established.
 
 This repository is submitted for two assignments. Both briefs are in [docs/brief/](brief/).
 
-**Course capstone** ([capstone.txt](brief/capstone.txt); slides `docs/slides/index.html`, script `docs/video_script.md`):
+**Course capstone** ([capstone.txt](brief/capstone.txt); slides `docs/slides/index.html` (PowerPoint: `capstone.pptx`), script `docs/video_script.md`):
 
 | # | Requirement | Section |
 |---|---|---|
@@ -25,7 +25,7 @@ This repository is submitted for two assignments. Both briefs are in [docs/brief
 | 7 | Deployment and operation: API, demo, latency, cost, optimisation, monitoring | §7 |
 | 8 | Own idea and the plan for real use | §8, §9 |
 
-**NLP module** ([nlp_module.txt](brief/nlp_module.txt); slides `docs/slides/nlp.html`, script `docs/video_script_nlp.md`):
+**NLP module** ([nlp_module.txt](brief/nlp_module.txt); slides `docs/slides/nlp.html` (PowerPoint: `nlp.pptx`), script `docs/video_script_nlp.md`):
 
 | # | Requirement | Section |
 |---|---|---|
