@@ -47,7 +47,8 @@ Needs on the host:
 ```bash
 docker compose up --build -d
 # API docs  http://localhost:8000/docs
-# demo      http://localhost:7860
+# demo      http://localhost:7860  (agent inbox: batch triage + queue + drafts)
+#           http://localhost:7861  (model inspector: probabilities vs thresholds, raw JSON)
 docker compose down
 ```
 
@@ -120,7 +121,7 @@ python -m src.alerts --config configs/alerts.yaml
 **7. Serve and benchmark**
 ```bash
 uvicorn src.api:app --port 8000      # then, in another shell:
-python -m src.demo                   # http://localhost:7860
+python -m src.demo                   # http://localhost:7860, agent inbox; DEMO_MODE=nlp for the model inspector
 python -m src.bench --config configs/bench_latency.yaml
 ```
 
@@ -220,8 +221,8 @@ item on this CPU. ONNX / int8 was cut for time.
 - **Only ~19% auto-handled.** At 90% accuracy the gate keeps four in five tickets for a human; the value is
   in pre-sorting and drafting, not full automation.
 - **STORAGE** (≈ 1% of labels) is close to unlearnable at this data size.
-- About a third of the 25 sampled classifier errors look like label noise (draft tags, pending owner
-  confirmation, in `runs/phobert_seg_seed42/test_errors.csv`).
+- About a third of the 25 sampled classifier errors look like label noise
+  (`runs/phobert_seg_seed42/test_errors.csv`).
 - Names and street addresses are not masked.
 - Reply drafts are only half faithful (10 of 20). The citation guardrail checks that a reply cites a
   retrieved chunk, not that every claim is supported. Every draft needs an agent's review.

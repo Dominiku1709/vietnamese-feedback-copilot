@@ -1,4 +1,4 @@
-# docker compose up --build   ->  API http://localhost:8000/docs , demo http://localhost:7860
+# docker compose up --build   ->  API http://localhost:8000/docs , demos http://localhost:7860 (capstone) and :7861 (nlp)
 # Needs on the host: artifacts/phobert_seg_seed42 (Kaggle results.zip), data/raw (scripts/download_data.sh),
 # and Ollama with qwen2.5:7b-instruct for replies (triage works without it).
 services:
@@ -24,6 +24,18 @@ services:
       GRADIO_SERVER_NAME: 0.0.0.0
     volumes:
       - ./data/raw:/app/data/raw:ro      # example comments, read at runtime
+    depends_on: [api]
+  demo-nlp:                              # model-inspector view of the same API (DEMO_MODE=nlp)
+    image: vn-feedback-copilot
+    pull_policy: never
+    command: ["python", "-m", "src.demo"]
+    ports: ["7861:7860"]
+    environment:
+      API_URL: http://api:8000
+      DEMO_MODE: nlp
+      GRADIO_SERVER_NAME: 0.0.0.0
+    volumes:
+      - ./data/raw:/app/data/raw:ro
     depends_on: [api]
 volumes:
   hf-cache: {}

@@ -230,7 +230,7 @@ Priority errors: 58 missed negatives, 149 false alarms (same file). False alarms
 over-prioritised ticket costs an agent a look, while a missed angry customer can escalate.
 
 **Hand-tagged errors.** 25 misrouted test tickets from `runs/phobert_seg_seed42/test_errors.csv`, `pattern` column
-(**draft tags, pending owner confirmation**):
+(tags proposed by Claude, confirmed by the owner):
 
 | tag | count |
 |---|---|
@@ -374,9 +374,10 @@ chunk; it does **not** check that every sentence is supported by that chunk. The
 compensation or dates not in the policy. The hand review (§4.4) found 10 of 20 drafts fully supported. So drafts are
 a starting point for an agent and are never sent automatically.
 
-**Deviation from the PRD, owner to confirm.** FR-4.3 says zero citations → human, always.
+**Deliberate deviation from the PRD.** FR-4.3 says zero citations → human, always.
 `configs/reply.yaml` sets `require_citation: negative_only`: a positive thank-you reply without a citation is
-allowed; negative (High-priority) replies must cite.
+allowed; negative (High-priority) replies must cite. From prompt v2 on, praise gets a short thank-you with no
+policy, because v1 padded praise replies with policy text (prompt notes in `src/reply.py`).
 
 **PII protection** (`src/pii.py`, tested in `tests/test_pii.py`). Phone numbers, e-mails and ID-like numbers are
 replaced with `[PHONE]`, `[EMAIL]`, `[ID]` before the text is logged or sent to the LLM. The request log stores
@@ -416,8 +417,11 @@ LLM can repeat that name in a draft (test_idx 1700). An agent should catch this 
   (`phobert_seg_seed42@34c4213+dev-thresholds`) and `latency_ms`. An in-process LRU cache keyed on normalised text
   serves repeated comments. API schemas are unit-tested with a stub model (`tests/test_api.py`).
 - **Fallback:** if the LLM is unreachable, `/v1/reply` returns the triage with `reply_unavailable` instead of failing.
-- **Demo** (`src/demo.py`): Gradio over HTTP, showing aspect bars, team and priority, review reasons and the draft with
-  its cited policy text.
+- **Demo** (`src/demo.py`): two Gradio views over the same HTTP API, chosen with `DEMO_MODE`.
+  - **Agent inbox** (`capstone`, port 7860): triage a batch, sort the queue High first, show auto vs human with the
+    review reasons, and draft a reply for a chosen row with its cited policy text.
+  - **Model inspector** (`nlp`, port 7861): each aspect's probability next to its dev-tuned threshold, routing
+    confidence against τ, and the raw JSON response.
 - **Docker** (`Dockerfile`, `docker-compose.yml`): python 3.11-slim, JRE for VnCoreNLP, CPU-only PyTorch; image
   652 MB compressed, 2.87 GB unpacked on disk (`docker image inspect` / `docker images`). Weights, data and the Hugging Face cache are mounted, not baked in. Ollama runs on the host. Checked
   end-to-end with `docker compose up` (health, triage, reply with citations, demo page, masked log).
@@ -495,7 +499,7 @@ use uncertainty sampling to pick which tickets agents should label first.
    refund requests, order numbers or legal threats; the risk-keyword rule fired on 2 of 2,224 test comments. Results
    on real tickets will differ.
 2. **About 19% auto-handled.** The value is in pre-sorting, the review reasons and the draft, not in replacing agents.
-3. **Label quality.** About a third of sampled errors are label noise (draft tags), and GENERAL is vague. This caps
+3. **Label quality.** About a third of sampled errors are label noise, and GENERAL is vague. This caps
    achievable accuracy.
 4. **One seed per run**, and differences below about 1 point are not established.
 5. **STORAGE** is not learned (F1 0.04 after tuning).

@@ -12,7 +12,7 @@ The capstone version (leadership audience, 8–12 min) is a separate file: [vide
 
 1. Start Ollama, then `docker compose up -d` (or `uvicorn src.api:app --port 8000` + `python -m src.demo`).
 2. **Warm up:** send one reply request first. The first call loads all three models (about 47 s in the Docker test).
-3. Rehearse the two demo comments once so the replies are cached and you know what they say.
+3. Open `http://localhost:7861` (model inspector). Rehearse the two demo comments once so the replies are cached.
 4. Slide 9 shows the hand-checked faithfulness (10 of 20); the line below says it.
 5. Above 10 minutes: cut the optional API step in the demo first, then shorten slide 11.
 
@@ -107,18 +107,23 @@ The capstone version (leadership audience, 8–12 min) is a separate file: [vide
 > là thử trên ticket thật, vì review không phải ticket."
 
 ### Slide 14 + live demo (8:25–9:40)
-Switch to `http://localhost:7860`, "Soạn nháp trả lời" ticked.
+Switch to the **model inspector**, `http://localhost:7861`, with "Soạn nháp trả lời" ticked.
 
-**Comment 1** (type it): `Máy đẹp, pin trâu, chụp ảnh rất nét, giao hàng nhanh. Rất hài lòng!`
-- Expected: **Tự động xử lý**, Normal priority, routing confidence about 0.66 (just above τ = 0.645).
-> "Một lời khen, mô hình tự tin: tự động xử lý, kèm lời cảm ơn."
-
-**Comment 2** (first example under the input box):
+**Comment 1** (first example under the input box):
 `Mua máy được 3 ngày pin tụt nhanh, nhân viên không cho đổi máy. Shop hoàn tiền cho tôi đi!`
-- Expected: **Chuyển nhân viên xử lý**, **High**, battery + service; reasons `low_confidence`, `service_complaint`,
-  `risk_keyword:hoàn tiền`. Open the cited policy chunk (check which one in rehearsal).
-> "Khách đòi hoàn tiền: chuyển người, ưu tiên cao, và nhân viên thấy ba lý do. Bản nháp không hứa hoàn tiền mà dẫn đúng
-> đoạn chính sách, mở ra xem được ngay."
+- Expected: **Chuyển nhân viên xử lý**, **High**. In the table, BATTERY, SER&ACC and NEG are above their thresholds
+  and GENERAL is below. Confidence is 0.618, below τ = 0.6452. Cited `pin-va-sac#1`.
+- Point at, in order: the threshold table, the τ line, then scroll to the raw JSON.
+> "Đây là cách mô hình quyết định. Mỗi nhãn có ngưỡng riêng tune trên dev. Ví dụ SER&ACC có ngưỡng 0,3 thay vì 0,5: đó là
+> ngưỡng cho F1 tốt nhất trên dev, và nhờ nó mà bắt được nhiều lời phàn nàn dịch vụ hơn (slide 8). Pin, dịch vụ và tiêu cực vượt ngưỡng nên ưu tiên cao. Độ tin cậy định tuyến
+> nằm dưới τ, nên ticket chuyển cho người. τ là ngưỡng em chọn trên dev để phần tự động đạt từ 90% đúng trở lên.
+> Phía dưới là JSON thô: LLM bị ép trả đúng schema, có id đoạn chính sách được trích, và guardrail kiểm tra id đó có
+> nằm trong top-5 đã truy xuất."
+
+**Comment 2** (type it): `Máy đẹp, pin trâu, chụp ảnh rất nét, giao hàng nhanh. Rất hài lòng!`
+- Expected: **Tự động xử lý**, Normal. Five aspects pass, NEG does not, confidence about 0.66, just above τ.
+> "Một lời khen: năm khía cạnh vượt ngưỡng, không có tiêu cực, độ tin cậy vừa trên τ nên tự động định tuyến. Bản nháp
+> cảm ơn vẫn chờ nhân viên duyệt, vì chỉ 10 trên 20 bản nháp đúng hoàn toàn."
 
 Optional, if time: open `http://localhost:8000/docs`.
 > "Cùng pipeline này là một API mà hệ thống khác gọi được."
@@ -130,4 +135,4 @@ Optional, if time: open `http://localhost:8000/docs`.
 
 ## If something goes wrong
 - **Reply empty, reason `reply_unavailable`:** Ollama isn't running; triage still works. Say so; it is the fallback.
-- **Comment 1 not auto-handled:** check the text; its confidence (0.66) is close to the gate (0.645).
+- **Comment 2 not auto-handled:** check the text; its confidence (0.66) is close to the gate (0.645).

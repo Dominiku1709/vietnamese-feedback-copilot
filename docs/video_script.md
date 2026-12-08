@@ -10,8 +10,8 @@ Every number below is on a slide and comes from `runs/` (sources in `docs/report
 1. Start Ollama, then the stack: `docker compose up -d` (or `uvicorn src.api:app --port 8000` + `python -m src.demo`).
 2. **Warm up.** Send one reply request before recording. The first call loads PhoBERT, the embedding model and the
    LLM: it took about 47 s in the Docker test; later replies take about 6–10 s.
-3. Open `http://localhost:7860` in one tab and `docs/slides/index.html` (full screen, `F11`) in another.
-4. Rehearse the three demo comments below once, so the reply texts are cached and you know what they say.
+3. Open `http://localhost:7860` (agent inbox) in one tab and `docs/slides/index.html` (full screen, `F11`) in another.
+4. Rehearse the demo once (load, triage, click rows 1 and 2, the happy comment), so the replies are cached.
 5. Close other apps; LLM replies are slower when the GPU is busy.
 6. Slides 7 and 11 show the hand-checked faithfulness (10 of 20 drafts fully supported); the lines below say it.
 
@@ -97,27 +97,34 @@ Every number below is on a slide and comes from `runs/` (sources in `docs/report
 ### Slide 12 + live demo (8:40–11:10)
 > "Let me show it running."
 
-Switch to the demo tab (`http://localhost:7860`). "Soạn nháp trả lời" ticked.
+Switch to the demo tab: **agent inbox**, `http://localhost:7860`, tab "Hộp thư CSKH".
 
-**Comment 1: a happy customer** (type it):
-`Máy đẹp, pin trâu, chụp ảnh rất nét, giao hàng nhanh. Rất hài lòng!`
-- Expected: **Tự động xử lý** (auto-handled), Normal priority, routing confidence about 0.66 (just above the gate).
-- Point at: the aspect bars (battery, camera, design, general, service), the three teams.
-> "Positive, confident: this one is routed automatically, with a thank-you draft ready for an agent to approve."
+**Step 1: a morning's inbox.** Click **"Nạp bình luận mẫu"**. It loads 22 comments: the 2 hand-written tickets
+below and 20 real test reviews. Then click **"Phân loại cả lô"**.
+- Expected: a summary line (how many handled automatically, how many sent to an agent, how many High) and a queue
+  sorted **High first**, with team, auto or agent, and the reasons.
+> "This is what an agent sees in the morning. Twenty-two comments, sorted in a fraction of a second. The urgent ones are at
+> the top, every one already has a team, and the agent sees why each was sent to a person. A few are handled automatically.
+> On this small sample the share is a bit different from the 19% we measured on the full test set, which is the number to trust."
 
-**Comment 2: refund demand** (first example under the input box):
+**Step 2: the refund demand** (row 1 of the queue):
 `Mua máy được 3 ngày pin tụt nhanh, nhân viên không cho đổi máy. Shop hoàn tiền cho tôi đi!`
-- Expected: **Chuyển nhân viên xử lý** (to a human), **High**, battery + service, teams CS/Logistics + Tech support,
-  three reasons: `low_confidence`, `service_complaint`, `risk_keyword:hoàn tiền`.
-- Point at: the reasons row, the draft, then open a cited policy chunk (expected from the returns or complaints policy;
-  check in rehearsal).
-> "An angry customer asking for a refund. It goes to a person, and the agent sees three reasons why. The draft doesn't
-> promise a refund. It points to the actual policy section, which the agent can open right here."
+Click the row. A draft appears below it (a few seconds).
+- Expected: **Chuyển nhân viên xử lý**, **High**, teams CS/Logistics + Tech support, four reasons:
+  `low_confidence`, `service_complaint`, `risk_keyword:hoàn tiền`, `llm_requested_human`. Cited policy: `pin-va-sac#1`.
+- Point at: the reasons, the draft, then open the cited policy below it.
+> "An angry customer asking for a refund. It goes to a person, and the agent sees four reasons why. One of them is the
+> language model itself asking for a human. The draft doesn't promise a refund. It points to the policy section, which
+> the agent can open right here and must approve before anything is sent."
 
-**Comment 3: late delivery** (second example):
-`Đặt hàng online 1 tuần rồi vẫn chưa giao, gọi tổng đài không ai nghe máy`
-- Expected: **High**, CS/Logistics only, to a human: `low_confidence`, `service_complaint`.
+**Step 3: late delivery** (row 2): `Đặt hàng online 1 tuần rồi vẫn chưa giao, gọi tổng đài không ai nghe máy`
+- Expected: **High**, CS/Logistics only, to a human (`low_confidence`, `service_complaint`). Cited policy: `giao-hang#3`.
 > "A delivery complaint goes straight to logistics, high priority, with a draft based on the shipping policy."
+
+**Step 4: a happy customer** (tab **"Một ticket"**, type it):
+`Máy đẹp, pin trâu, chụp ảnh rất nét, giao hàng nhanh. Rất hài lòng!`
+- Expected: **Tự động xử lý**, Normal priority, routing confidence about 0.66 (just above the gate).
+> "Positive and confident: routed automatically, with a thank-you draft ready for an agent to approve."
 
 Optional, if time: open `http://localhost:8000/docs` to show that the same thing is an API another system can call.
 
@@ -136,4 +143,5 @@ Back to slide 12:
 - **Reply box empty, reason `reply_unavailable`:** Ollama isn't running. Triage still works; say "the reply model is
   offline, so it falls back to sorting only", which is a real feature.
 - **First reply very slow:** you skipped the warm-up; cut the wait in editing.
-- **Comment 1 not auto-handled:** check the text was typed exactly; its confidence (0.66) is close to the gate (0.645).
+- **Clicking a row does nothing:** wait for the triage to finish first; the draft appears under the table.
+- **Happy comment not auto-handled:** check the text was typed exactly; its confidence (0.66) is close to the gate (0.645).

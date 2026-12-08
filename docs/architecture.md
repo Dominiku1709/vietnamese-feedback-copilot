@@ -58,7 +58,7 @@ flowchart LR
 | Retrieval | `src/retrieve.py` | `configs/retrieval.yaml`, `data/policies/` | `runs/retrieval_e5small_seed42/` |
 | Reply + guardrail | `src/reply.py` | `configs/reply.yaml` | `runs/reply_qwen25_7b_v4_seed42/` |
 | API | `src/api.py` | `configs/serve.yaml` | `tests/test_api.py` |
-| Demo | `src/demo.py` | `API_URL` env var | n/a |
+| Demo (inbox :7860, inspector :7861) | `src/demo.py` | `API_URL`, `DEMO_MODE` env vars | n/a |
 | Container | `Dockerfile`, `docker-compose.yml` | `OLLAMA_URL` env var | n/a |
 | Latency | `src/bench.py` | `configs/bench_latency.yaml` | `runs/bench_latency_seed42/` |
 | Alert | `src/alerts.py` | `configs/alerts.yaml` | `runs/alerts_phobert_seg_seed42/` |
