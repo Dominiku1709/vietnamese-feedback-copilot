@@ -11,7 +11,13 @@ Triage and reply drafting for Vietnamese customer feedback. For each comment it:
 Personal data (phone, e-mail, ID numbers) is masked before anything is logged or sent to the LLM.
 The shop, "PhoneHub VN", and its policies are **fictional**.
 
-Course final project. Scope, decisions and exit criteria: [PRD.md](PRD.md). Full write-up: `docs/report.md`.
+Course final project. Scope, decisions and exit criteria: [PRD.md](PRD.md). Full write-up: `docs/report.md`
+(its first section maps each assignment requirement to a section).
+
+| Submission | Brief | Slides | Video script |
+|---|---|---|---|
+| Course capstone | [docs/brief/capstone.txt](docs/brief/capstone.txt) | [docs/slides/index.html](docs/slides/index.html) | [docs/video_script.md](docs/video_script.md) |
+| NLP module | [docs/brief/nlp_module.txt](docs/brief/nlp_module.txt) | [docs/slides/nlp.html](docs/slides/nlp.html), [nlp.pptx](docs/slides/nlp.pptx) (script in speaker notes) | [docs/video_script_nlp.md](docs/video_script_nlp.md) |
 
 ## Headline results (test split, tuned on dev only)
 
@@ -23,11 +29,12 @@ Course final project. Scope, decisions and exit criteria: [PRD.md](PRD.md). Full
 | Negative tickets that slip through auto-handling | 1 of 2,224 | same file |
 | Policy retrieval recall@3 / @5 (20 queries) | 0.85 / 0.975 | `runs/retrieval_e5small_seed42/metrics.json` |
 | Replies passing the citation guardrail (20 test comments) | 95% | `runs/reply_qwen25_7b_v4_seed42/metrics.json` |
+| Replies with no unsupported claim (hand review, same 20) | **10 / 20**; 18 unsupported claims in total | `runs/reply_qwen25_7b_v4_seed42/review.csv` |
 | PII masking precision / recall (20 hand-made cases) | 1.00 / 0.87 (names not covered) | `runs/pii_regex_seed42/metrics.json` |
 | Triage latency on CPU, 2 threads, p95 | 139 ms | `runs/bench_latency_seed42/metrics.json` |
 
-Reply faithfulness is checked by hand (`review.csv` in the reply run); until that review is done, no
-hallucination rate is claimed.
+Passing the citation check is not the same as being correct. Drafts are a starting point that an agent must read,
+not replies to send as they are (see [report §4.4](docs/report.md)).
 
 ## Quickstart: run the demo with Docker
 
@@ -182,7 +189,11 @@ Source: `runs/coverage_phobert_seg_routing_seed42/coverage.json`. With all revie
 - Replies: `qwen2.5:7b-instruct` via Ollama, temperature 0, JSON output, prompt v4 (chosen on dev from
   `runs/reply_dev_v1..v4_seed42`). On 20 test comments: 95% pass the citation guardrail, correct greeting
   in 100%, no leaked placeholders, latency p50 6.0 s / p95 10.3 s on an RTX 4050 6 GB laptop
-  (`runs/reply_qwen25_7b_v4_seed42/metrics.json`). Faithfulness: owner review in that run's `review.csv`.
+  (`runs/reply_qwen25_7b_v4_seed42/metrics.json`).
+- Faithfulness, by hand review: 10 of 20 replies have no unsupported claim; there are 18 unsupported claims in
+  total. The worst cases invert a policy condition ("after 12 months" instead of "within 12 months"). The labels
+  were made by Claude with a written rubric and accepted by the owner, with a single annotator
+  (`runs/reply_qwen25_7b_v4_seed42/review.csv`).
 
 ### PII masking
 Regex for phone numbers, e-mails and ID-like numbers. Precision 1.00, recall 0.87 on 20 hand-made cases;
@@ -211,8 +222,9 @@ item on this CPU. ONNX / int8 was cut for time.
 - **STORAGE** (≈ 1% of labels) is close to unlearnable at this data size.
 - About a third of the 25 sampled classifier errors look like label noise (draft tags, pending owner
   confirmation, in `runs/phobert_seg_seed42/test_errors.csv`).
-- Names are not masked. The citation guardrail checks that a reply cites a retrieved chunk, not that every
-  claim is supported.
+- Names and street addresses are not masked.
+- Reply drafts are only half faithful (10 of 20). The citation guardrail checks that a reply cites a
+  retrieved chunk, not that every claim is supported. Every draft needs an agent's review.
 - Alert counts follow review volume, not a share, so busy weeks can trigger alerts.
 - The reply prompt was partly revised after reading v1 **test** replies (`runs/reply_qwen25_7b_seed42`);
   v2–v4 were compared on dev only.
@@ -222,7 +234,7 @@ item on this CPU. ONNX / int8 was cut for time.
 configs/        one YAML per experiment / service
 data/policies/  fictional shop policies (RAG corpus)
 data/eval/      hand-made PII and retrieval test cases
-docs/           report, architecture, slides, video script
+docs/           report, architecture, slides and video scripts (capstone + NLP module), assignment briefs
 notebooks/      Kaggle training runner
 runs/           committed run logs and metrics (no weights)
 scripts/        data download

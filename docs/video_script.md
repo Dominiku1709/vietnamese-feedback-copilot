@@ -13,8 +13,7 @@ Every number below is on a slide and comes from `runs/` (sources in `docs/report
 3. Open `http://localhost:7860` in one tab and `docs/slides/index.html` (full screen, `F11`) in another.
 4. Rehearse the three demo comments below once, so the reply texts are cached and you know what they say.
 5. Close other apps; LLM replies are slower when the GPU is busy.
-6. **Decide before recording.** If you have finished the 20-reply review, replace "hand review pending" on slides 7
-   and 11 with the measured rate. Otherwise say it is pending, as scripted.
+6. Slides 7 and 11 show the hand-checked faithfulness (10 of 20 drafts fully supported); the lines below say it.
 
 ---
 
@@ -65,7 +64,9 @@ Every number below is on a slide and comes from `runs/` (sources in `docs/report
 > draft that cites nothing, or cites something it wasn't given, goes to a person.
 > On 20 test comments, 95% passed that check, all used the right polite greeting, and none leaked masked personal data.
 > A draft takes about six seconds.
-> What we haven't measured yet is whether every sentence is factually right. That needs a human review, and it's marked as pending."
+> But passing that check doesn't make a draft right. When we checked every sentence by hand, only 10 of 20 drafts were
+> fully backed by the policy. The worst mistakes flip a condition, like 'after 12 months' instead of 'within 12 months'.
+> So a person reads every draft before it goes out."
 
 ### Slide 8: Responsible AI (5:45–6:30)
 > "This is built to hand over, not take over. Low confidence, service complaints, threats of legal action or going to the
@@ -90,7 +91,7 @@ Every number below is on a slide and comes from `runs/` (sources in `docs/report
 > "What this does not prove yet. First, these are product reviews, not support tickets: real tickets have refunds, order
 > numbers and legal threats that this data barely contains. Second, most work still goes to people. The value is sorting
 > and drafting, not replacing agents. Third, the labels are noisy: when I hand-checked 25 errors, most were label problems,
-> only 4 were clear model mistakes. Draft accuracy isn't measured yet, names aren't masked, and every result is from one
+> only 4 were clear model mistakes. Only half the drafts are fully correct, names and addresses aren't masked, and every result is from one
 > training run."
 
 ### Slide 12 + live demo (8:40–11:10)
@@ -102,7 +103,7 @@ Switch to the demo tab (`http://localhost:7860`). "Soạn nháp trả lời" tic
 `Máy đẹp, pin trâu, chụp ảnh rất nét, giao hàng nhanh. Rất hài lòng!`
 - Expected: **Tự động xử lý** (auto-handled), Normal priority, routing confidence about 0.66 (just above the gate).
 - Point at: the aspect bars (battery, camera, design, general, service), the three teams.
-> "Positive, confident: this one goes out automatically, with a thank-you draft."
+> "Positive, confident: this one is routed automatically, with a thank-you draft ready for an agent to approve."
 
 **Comment 2: refund demand** (first example under the input box):
 `Mua máy được 3 ngày pin tụt nhanh, nhân viên không cho đổi máy. Shop hoàn tiền cho tôi đi!`

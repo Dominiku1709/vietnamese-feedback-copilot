@@ -188,11 +188,11 @@ img.fig{max-width:100%;max-height:330px;border:1px solid var(--line);border-radi
         <tr><td>Correct polite greeting</td><td class="n">100%</td></tr>
         <tr><td>Leaked masked data</td><td class="n">0</td></tr>
         <tr><td>Time per draft (median)</td><td class="n">6.0 s</td></tr>
-        <tr><td>Factual accuracy</td><td><span class="tag">HAND REVIEW PENDING</span></td></tr>
+        <tr><td>Every claim supported (hand check)</td><td class="n">10 / 20</td></tr>
       </tbody>
     </table>
   </div>
-  <div class="src">runs/retrieval_e5small_seed42/metrics.json · runs/reply_qwen25_7b_v4_seed42/metrics.json</div>
+  <div class="src">runs/retrieval_e5small_seed42/metrics.json · runs/reply_qwen25_7b_v4_seed42/metrics.json · review.csv (same folder)</div>
 </section>
 
 <!-- 8 -->
@@ -252,10 +252,10 @@ img.fig{max-width:100%;max-height:330px;border:1px solid var(--line);border-radi
     <li><b>Reviews are not tickets.</b> Real tickets have refunds, order numbers and legal threats that this data barely contains.</li>
     <li><b>Most work still goes to people</b> (81%). The value is pre-sorting and drafting, not replacing agents.</li>
     <li><b>Labels are noisy:</b> in a hand check, 15 of 25 errors were label noise or a vague category, only 4 clear model mistakes <span class="tag">DRAFT</span></li>
-    <li><b>Draft accuracy is not measured yet;</b> the citation check is not a fact check. Names are not masked.</li>
+    <li><b>Only half the drafts are fully correct</b> (10 of 20, hand check): citing a policy is not the same as stating it right. An agent reads every draft. Names and addresses are not masked.</li>
     <li>One training seed; differences under ~1 point are not established.</li>
   </ul>
-  <div class="src">docs/report.md §9 · runs/phobert_seg_seed42/test_errors.csv</div>
+  <div class="src">docs/report.md §9 · runs/phobert_seg_seed42/test_errors.csv · runs/reply_qwen25_7b_v4_seed42/review.csv</div>
 </section>
 
 <!-- 12 -->

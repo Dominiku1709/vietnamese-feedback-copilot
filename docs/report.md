@@ -10,19 +10,32 @@ One seed (42) per run, so differences below about 1 point are not established.
 
 ## Requirement map
 
+This repository is submitted for two assignments. Both briefs are in [docs/brief/](brief/).
+
+**Course capstone** ([capstone.txt](brief/capstone.txt); slides `docs/slides/index.html`, script `docs/video_script.md`):
+
 | # | Requirement | Section |
 |---|---|---|
 | 1 | Problem and business value | §1 |
 | 2 | Data | §2 |
 | 3 | Solution: baseline, fine-tuned model, LLM + RAG | §3 |
 | 4 | Evaluation, error analysis, explainability | §4 |
-| 5 | Improvement over the first model | §5 |
-| 6 | Responsible AI | §6 |
-| 7 | Deployment, latency, cost, monitoring | §7 |
-| 8 | Own idea: emerging-issue alert | §8 |
+| 5 | Improvement | §5 |
+| 6 | Responsible AI (optional) | §6 |
+| 7 | Deployment and operation: API, demo, latency, cost, optimisation, monitoring | §7 |
+| 8 | Own idea and the plan for real use | §8, §9 |
 
-> **Owner to confirm:** the PRD names requirements 4, 5, 6 and 8 explicitly. The titles for 1, 2, 3 and 7 are inferred
-> from the PRD structure, because the assignment brief is not in the repository. Fix the table if the brief differs.
+**NLP module** ([nlp_module.txt](brief/nlp_module.txt); slides `docs/slides/nlp.html`, script `docs/video_script_nlp.md`):
+
+| # | Requirement | Section |
+|---|---|---|
+| 1 | Problem statement: problem, users, success metric and why | §1, §4.2; README "Metrics" |
+| 2 | Data: source, size, split, class imbalance, processing | §2 |
+| 3 | Method: fine-tuned PhoBERT (hyper-parameters) and LLM prompt design / output control | §3, §4.4 |
+| 4 | Evaluation and error analysis | §4 |
+| 5 | Improvement, before vs after | §5 (thresholds), §4.4 (prompt v1 → v4) |
+| 6 | Own idea | §8 (alert), §4.2 (routing-level confidence gate), §9 (next steps) |
+| 7 | Deployment: FastAPI, web demo, latency; self-hosted LLM | §7 |
 
 ---
 
@@ -78,6 +91,22 @@ measured how long an agent takes to check and edit a draft.
 predicted; priority only needs "is anything negative". `{OTHERS}` (off-topic) is not a target; a comment with no
 aspect goes to the general inbox and to a human.
 
+**Class imbalance and how it is handled.** Label rates in train range from GENERAL 62.5% to SCREEN 12.2% and
+STORAGE 1.2%; NEG is balanced at 55.3% (`runs/data_report.json`, `label_rate`). What was done, and why:
+- The official split is kept as is, with no resampling, so dev and test keep the real distribution and stay
+  comparable with other work on UIT-ViSFD.
+- Macro-F1 is reported next to micro-F1, so a rare label counts as much as a common one (micro-F1 is dominated by
+  GENERAL, PERFORMANCE and BATTERY).
+- Per-label decision thresholds are tuned on dev (§5). This is the main counter-measure: rare labels get a lower
+  threshold (STORAGE 0.25, SER&ACC 0.30) without retraining.
+- **No data augmentation.** The common labels already have thousands of examples. For the rare ones, Vietnamese
+  augmentation (back-translation, synonym swap) can change which aspect a sentence is about, and the gain would have
+  to be checked by hand. Class weights (`pos_weight` in the BCE loss) were planned but cut for time (PRD §9.1).
+  STORAGE is still not learned (F1 0.04, §5), so targeted augmentation or class weights for it is the next step.
+
+**Text processing.** Unicode NFC, case kept (PhoBERT is cased), word segmentation with VnCoreNLP for PhoBERT (§4.1).
+PII is masked before any log write or LLM call (§6).
+
 **Routing rules** (plain code in `src/routing.py`, so the business can change them without retraining):
 SER&ACC → CS/Logistics; BATTERY, PERFORMANCE, SCREEN, CAMERA, STORAGE, FEATURES → Tech support; PRICE → Sales;
 DESIGN, GENERAL → Product feedback. Priority is High if `NEG`.
@@ -109,6 +138,17 @@ third of sampled model errors look like annotation noise (§4.3).
 **Fine-tuning setup** (`configs/phobert_seg.yaml`): max length 256, lr 2e-5, batch 16 per GPU on Kaggle T4 × 2,
 5 epochs, warm-up 10%, weight decay 0.01, fp16. Training took 535 s; no comment was truncated
 (`runs/phobert_seg_seed42/metrics.json`).
+
+**LLM input and output control** (`src/reply.py`, `configs/reply.yaml`). No fine-tuning; the "training" is the
+prompt and the checks around it:
+- input: masked comment, triage result (aspects, teams, priority) and the top-5 retrieved policy chunks with their ids;
+- a Vietnamese system instruction with numbered rules (use only the given policy, cite chunk ids, never promise
+  refunds, compensation or dates, set `needs_human` for refund demands or legal threats); zero-shot, no few-shot examples;
+- output forced to a JSON schema through Ollama's `format` parameter; temperature 0 and a fixed seed;
+- a code check after every call: the citation guardrail (§4.4, `check_guardrail`); invalid JSON or a failed check
+  sends the ticket to a human. Greeting and placeholder leaks are measured in evaluation runs only, not checked
+  when serving;
+- in evaluation runs every response is cached to `responses.jsonl` in the run folder, so reruns are reproducible.
 
 **Policy corpus.** Eight synthetic policy documents for the fictional shop "PhoneHub VN" (`data/policies/`):
 returns, warranty, shipping, price and instalments, battery and charging, software, complaints, data privacy.
@@ -223,22 +263,55 @@ was not retrieved, or that cites nothing when a citation is required.
 
 Prompt choice on dev (12 comments each, `runs/reply_dev_v*_seed42/metrics.json`):
 
-| prompt | guardrail pass | correct greeting | placeholder leak | latency p50 |
-|---|---|---|---|---|
-| v1 | 100% | 83% | 0% | 6.7 s |
-| v2 | 92% | 42% | 0% | 5.5 s |
-| v3 | 100% | 100% | 25% | 6.1 s |
-| **v4 (chosen)** | 100% | 100% | 0% | 6.0 s |
+| prompt | change (comments in `src/reply.py`) | guardrail pass | correct greeting | placeholder leak | latency p50 |
+|---|---|---|---|---|---|
+| v1 | first version, citation always required | 100% | 83% | 0% | 6.7 s |
+| v2 | classify praise / complaint / question first; fixed "anh/chị"; no policy padding on praise | 92% | 42% | 0% | 5.5 s |
+| v3 | v2 + fixed opening line; mask tokens are not policy ids | 100% | 100% | 25% | 6.1 s |
+| **v4 (chosen)** | v3, but the mask-token rule is added only when the comment contains a mask | 100% | 100% | 0% | 6.0 s |
 
-*Placeholder leak* = the reply repeats a mask token such as `[PHONE]` to the customer.
+*Placeholder leak* = the reply repeats a mask token such as `[PHONE]` to the customer. Lesson from v3: naming
+`[PHONE]` in the instructions made the model copy it into replies as if it were a phone model, so v4 shows that rule
+only when it is needed.
 
 Test, prompt v4, 20 fixed test comments (`runs/reply_qwen25_7b_v4_seed42/metrics.json`): guardrail pass 95% (one
 reply with no citation), correct greeting 100%, no placeholder leaks, 1.2 citations per reply, latency p50 6.0 s /
 p95 10.3 s (first uncached call, RTX 4050 6 GB laptop).
 
-**Faithfulness: pending owner review.** The LLM-as-judge step was cut (PRD §9.1). The owner hand-checks the 20 test
-replies in `runs/reply_qwen25_7b_v4_seed42/review.csv` (faithful / unsupported claims / tone). The hallucination
-rate (unsupported claims ÷ replies) will be reported from that file only. **No figure is claimed until then.**
+**Faithfulness: hand review of the same 20 replies** (`runs/reply_qwen25_7b_v4_seed42/review.csv`).
+
+*Rubric.* Split each reply into claims and ignore greetings, thanks and apologies. A claim counts as **unsupported** if
+neither the cited policy text nor the customer's comment supports it. That includes misreading the customer, advice
+not in the cited text, and promises. A reply is **faithful** if it has no unsupported claim.
+
+*Who labelled it.* Claude (the coding assistant) applied the rubric. The owner reviewed and accepted the labels.
+There was one annotator and no agreement check, so treat the figures as indicative.
+
+| measure | result |
+|---|---|
+| faithful replies (no unsupported claim) | **10 / 20 (50%)** |
+| unsupported claims | **18**, i.e. 0.9 per reply |
+| tone acceptable | 20 / 20 |
+
+Kinds of unsupported claim (counts from the `notes` column):
+
+| kind | claims |
+|---|---|
+| misreads the customer (e.g. "used for 7 days" when the customer said months) | 7 |
+| advice or a condition not in the cited policy | 7 |
+| **policy condition inverted** ("battery under 80% **after** 12 months is replaced free"; the policy says **within** the first 12 months) | 3 |
+| promise not in the policy ("we will contact you") | 1 |
+
+Inverted conditions are the most harmful kind, because they misstate a customer's warranty rights. They appeared in
+2 replies (test_idx 1474, 1918), both on the same battery chunk.
+
+What this means:
+- **Citation is not a fact check.** 95% of replies pass the guardrail, but only 50% are faithful.
+- **The reply-level checks do not catch these errors.** The guardrail and the LLM's own `needs_human` flag left 5 of
+  the 20 replies without a review reason (`needs_human` = False), and 3 of those 5 contain unsupported claims.
+- **Every draft must be read by an agent before sending.** This holds even when the ticket itself is auto-routed.
+- **Next steps:** an automatic claim check, either an NLI model or an LLM judge calibrated against these 20 labels,
+  and prompt work on time conditions. These are left as future work (§9).
 
 **Test-set exception.** Prompt v1 was first run on the test sample (`runs/reply_qwen25_7b_seed42`), and reading
 those replies motivated v2. v2–v4 were then compared on dev only. The v4 test numbers are therefore not fully clean.
@@ -298,7 +371,8 @@ The risk-keyword rule barely fires because reviews rarely threaten legal action;
 
 **Hallucination.** The citation guardrail (§4.4) is automatic. It checks that a reply cites a retrieved policy
 chunk; it does **not** check that every sentence is supported by that chunk. The prompt forbids promising refunds,
-compensation or dates not in the policy. Faithfulness is measured by hand (§4.4, pending).
+compensation or dates not in the policy. The hand review (§4.4) found 10 of 20 drafts fully supported. So drafts are
+a starting point for an agent and are never sent automatically.
 
 **Deviation from the PRD, owner to confirm.** FR-4.3 says zero citations → human, always.
 `configs/reply.yaml` sets `require_citation: negative_only`: a positive thank-you reply without a citation is
@@ -317,7 +391,9 @@ masked text only. On 20 hand-written cases with 15 entities (`data/eval/pii_case
 | **person name** | **0/2** |
 | overall | precision 1.00, recall 0.87 |
 
-Names are not masked; a Vietnamese NER model would be needed. A scan of the dataset found 3 phone-like and
+Names are not masked; a Vietnamese NER model would be needed. Street addresses are not masked either. The reply
+review found one test comment containing a store address that reached the LLM unmasked
+(test_idx 1700 in `runs/reply_qwen25_7b_v4_seed42/review.csv`). A scan of the dataset found 3 phone-like and
 1 ID-like strings in train, none in dev or test (counts only, same file). Early tuning patterns flagged prices and
 benchmark scores as IDs; those false positives were fixed and added as tests. The LLM runs locally, so no customer
 text is sent to a third-party API.
@@ -327,7 +403,8 @@ The customers who are angriest and write the most get worse automatic routing. W
 these slices to a human more often was not measured. It should be checked before go-live.
 
 **Synthetic content.** The shop and every policy are fictional and labelled as synthetic in each file. No real
-retailer's name or branding is used.
+retailer's name or branding is used in the policies or prompts. Customers do sometimes name real stores, and the
+LLM can repeat that name in a draft (test_idx 1700). An agent should catch this before sending.
 
 ---
 
@@ -422,8 +499,10 @@ use uncertainty sampling to pick which tickets agents should label first.
    achievable accuracy.
 4. **One seed per run**, and differences below about 1 point are not established.
 5. **STORAGE** is not learned (F1 0.04 after tuning).
-6. **Reply faithfulness** is not measured yet (pending the owner's review of 20 replies). The guardrail checks citations, not claims.
-7. **Names are not masked.**
+6. **Reply faithfulness is low.** Only 10 of 20 drafts are fully supported (§4.4). The sample is small, there was one
+   annotator, and the guardrail checks citations, not claims. Drafts need agent review, and an automatic claim check
+   is future work.
+7. **Names and street addresses are not masked.**
 8. **The test set was touched once** during prompt development (§4.4).
 9. **Cut for time:** ONNX/int8, the monitoring script, the LLM-classifier comparison, LLM-as-judge, CI, extra seeds.
 
