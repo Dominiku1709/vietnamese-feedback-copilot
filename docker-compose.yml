@@ -1,4 +1,4 @@
-# docker compose up --build   ->  API http://localhost:8000/docs , demos http://localhost:7860 (capstone) and :7861 (nlp)
+# docker compose up --build   ->  API http://localhost:8000/docs , demos http://localhost:7861 (model inspector) and :7860 (agent inbox)
 # Needs on the host: artifacts/phobert_seg_seed42 (Kaggle results.zip), data/raw (scripts/download_data.sh),
 # and Ollama with qwen2.5:7b-instruct for replies (triage works without it).
 services:

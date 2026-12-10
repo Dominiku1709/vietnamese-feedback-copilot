@@ -13,7 +13,7 @@ PhoBERT classifier · confidence-gated automation · RAG replies with policy cit
 ![Ollama](https://img.shields.io/badge/Ollama-Qwen2.5--7B-000000?logo=ollama&logoColor=white)
 ![Tests](https://img.shields.io/badge/tests-44%20passed-brightgreen)
 
-<img src="docs/img/demo_inbox.png" alt="Agent inbox: a batch of comments sorted into a queue, with a drafted reply for the selected one" width="85%">
+<img src="docs/img/demo_inspector.png" alt="Model inspector: each label's probability against its dev-tuned threshold, the routing decision and a drafted reply" width="85%">
 
 </div>
 
@@ -55,12 +55,11 @@ flowchart LR
 Full diagram: [docs/architecture.md](docs/architecture.md) · Write-up: [docs/report.md](docs/report.md)
 (its first section maps each assignment requirement to a section) · Scope and decisions: [PRD.md](PRD.md)
 
-### Submissions
+### Submission: NLP module
 
-| | Brief | Slides | Video script |
-|---|---|---|---|
-| 🎓 **Course capstone** | [capstone.txt](docs/brief/capstone.txt) | [index.html](docs/slides/index.html) · [capstone.pptx](docs/slides/capstone.pptx) | [md](docs/video_script.md) · [docx](docs/video_script.docx) |
-| 🧠 **NLP module** | [nlp_module.txt](docs/brief/nlp_module.txt) | [nlp.html](docs/slides/nlp.html) · [nlp.pptx](docs/slides/nlp.pptx) | [md](docs/video_script_nlp.md) · [docx](docs/video_script_nlp.docx) |
+| Brief | Slides | Video script |
+|---|---|---|
+| [nlp_module.txt](docs/brief/nlp_module.txt) | [nlp.html](docs/slides/nlp.html) · [nlp.pptx](docs/slides/nlp.pptx) | [md](docs/video_script_nlp.md) · [docx](docs/video_script_nlp.docx) |
 
 ---
 
@@ -102,15 +101,8 @@ docker compose down
 | Service | URL | What you see |
 |---|---|---|
 | API | http://localhost:8000/docs | `/v1/triage`, `/v1/reply` (OpenAPI) |
-| Agent inbox (capstone) | http://localhost:7860 | batch triage → priority queue → click a row for the draft |
-| Model inspector (NLP) | http://localhost:7861 | probabilities vs. per-label thresholds, τ, raw JSON |
-
-<table>
-<tr>
-<td width="50%"><img src="docs/img/demo_inbox.png" alt="Agent inbox"><br><sub><b>Agent inbox</b>: 22 comments sorted High → human → auto</sub></td>
-<td width="50%"><img src="docs/img/demo_inspector.png" alt="Model inspector"><br><sub><b>Model inspector</b>: each label's probability against its dev-tuned threshold</sub></td>
-</tr>
-</table>
+| **Model inspector** | http://localhost:7861 | probabilities vs. per-label thresholds, τ, reply draft, raw JSON |
+| Agent inbox | http://localhost:7860 | batch triage → priority queue → click a row for the draft |
 
 The image is CPU-only (python 3.11-slim + JRE for VnCoreNLP + CPU PyTorch). Weights, data and the Hugging
 Face cache are mounted, not baked in. The container reaches Ollama on the host at `host.docker.internal:11434`.
@@ -205,7 +197,7 @@ python -m src.alerts --config configs/alerts.yaml
 
 ```bash
 uvicorn src.api:app --port 8000      # then, in another shell:
-python -m src.demo                   # http://localhost:7860, agent inbox; DEMO_MODE=nlp for the model inspector
+DEMO_MODE=nlp python -m src.demo     # http://localhost:7860, model inspector (without DEMO_MODE: agent inbox)
 python -m src.bench --config configs/bench_latency.yaml
 ```
 </details>
@@ -330,7 +322,7 @@ item on this CPU. ONNX / int8 was cut for time.
 configs/        one YAML per experiment / service
 data/policies/  fictional shop policies (RAG corpus)
 data/eval/      hand-made PII and retrieval test cases
-docs/           report, architecture, slides and video scripts (capstone + NLP module), assignment briefs
+docs/           report, architecture, slides, video script and assignment brief (NLP module)
 notebooks/      Kaggle training runner
 runs/           committed run logs and metrics (no weights)
 scripts/        data download

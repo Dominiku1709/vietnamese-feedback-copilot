@@ -7,8 +7,6 @@ bài học, sau đó demo chạy thật.
 bằng tiếng Việt. Mọi con số đều có trên slide và lấy từ `runs/` (nguồn trong `docs/report.md`). Khi nói, không thêm số
 ngoài kịch bản.
 
-Bản capstone (người nghe là lãnh đạo, 8–12 phút) nằm ở file riêng: [video_script.md](video_script.md).
-
 ## Trước khi quay
 
 1. Bật Ollama, rồi chạy `docker compose up -d` (hoặc `uvicorn src.api:app --port 8000` + `python -m src.demo`).

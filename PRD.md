@@ -249,8 +249,8 @@ Note: `src/data.py` currently drops `date_time`; keep it in `load_split`.
 | README: reproduce from scratch | `README.md` |
 | Architecture + end-to-end flow diagram | `docs/architecture.md` (Mermaid) + exported PNG |
 | Report covering all 8 requirements | `docs/report.md` |
-| HTML slide deck | `docs/slides/index.html` |
-| 8–12 min video, pitched to company leadership: problem, solution, results, limits & risks, live demo | recorded by owner; `docs/video_script.md` written by Claude Code |
+| Slide deck | `docs/slides/nlp.html`, `docs/slides/nlp.pptx` |
+| 5–10 min video for the instructor: problem, data, method, results, errors and lessons, live demo | recorded by owner; `docs/video_script_nlp.md` written by Claude Code |
 
 ---
 

@@ -10,20 +10,7 @@ One seed (42) per run, so differences below about 1 point are not established.
 
 ## Requirement map
 
-This repository is submitted for two assignments. Both briefs are in [docs/brief/](brief/).
-
-**Course capstone** ([capstone.txt](brief/capstone.txt); slides `docs/slides/index.html` (PowerPoint: `capstone.pptx`), script `docs/video_script.md`):
-
-| # | Requirement | Section |
-|---|---|---|
-| 1 | Problem and business value | §1 |
-| 2 | Data | §2 |
-| 3 | Solution: baseline, fine-tuned model, LLM + RAG | §3 |
-| 4 | Evaluation, error analysis, explainability | §4 |
-| 5 | Improvement | §5 |
-| 6 | Responsible AI (optional) | §6 |
-| 7 | Deployment and operation: API, demo, latency, cost, optimisation, monitoring | §7 |
-| 8 | Own idea and the plan for real use | §8, §9 |
+This repository is submitted for the NLP module assignment.
 
 **NLP module** ([nlp_module.txt](brief/nlp_module.txt); slides `docs/slides/nlp.html` (PowerPoint: `nlp.pptx`), script `docs/video_script_nlp.md`):
 
@@ -418,7 +405,7 @@ LLM can repeat that name in a draft (test_idx 1700). An agent should catch this 
   serves repeated comments. API schemas are unit-tested with a stub model (`tests/test_api.py`).
 - **Fallback:** if the LLM is unreachable, `/v1/reply` returns the triage with `reply_unavailable` instead of failing.
 - **Demo** (`src/demo.py`): two Gradio views over the same HTTP API, chosen with `DEMO_MODE`.
-  - **Agent inbox** (`capstone`, port 7860): triage a batch, sort the queue High first, show auto vs human with the
+  - **Agent inbox** (default mode, port 7860): triage a batch, sort the queue High first, show auto vs human with the
     review reasons, and draft a reply for a chosen row with its cited policy text.
   - **Model inspector** (`nlp`, port 7861): each aspect's probability next to its dev-tuned threshold, routing
     confidence against τ, and the raw JSON response.
