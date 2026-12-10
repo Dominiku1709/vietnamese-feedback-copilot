@@ -11,3 +11,6 @@ __pycache__/
 logs/
 runs.zip
 results.zip
+# LibreOffice/Office lock files
+.~lock.*#
+~$*
